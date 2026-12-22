@@ -6,12 +6,11 @@ __global__ void tanh_kernel(const float* input, float* output, int N) {
     int globalIndex = blockDim.x * blockIdx.x + threadIdx.x;
 
     if (globalIndex < N) {
-        float positiveExponent = exp(2 * input[globalIndex]);
-        float negativeExponent = exp(-2 * input[globalIndex]);
-
         if (input[globalIndex] >= 0) {
-           output[globalIndex] = (1 - negativeExponent) / (1 + negativeExponent);     
+            float negativeExponent = exp(-2 * input[globalIndex]);
+            output[globalIndex] = (1 - negativeExponent) / (1 + negativeExponent);     
         } else {
+            float positiveExponent = exp(2 * input[globalIndex]);
             output[globalIndex] = (positiveExponent - 1) / (positiveExponent + 1);
         }
        
